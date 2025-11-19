@@ -1,1682 +1,1116 @@
-
-// import React, { useState, useEffect } from 'react';
-// import { ChevronDown, Mail, Phone, MapPin, Calendar, Award, Users, Zap, Factory, Wrench, BarChart3, Globe, Linkedin, Github } from 'lucide-react';
-// import manish from './manish.jpg'; // Ensure you have a manish.jpg image in the src folder
-
-// const Portfolio = () => {
-//   const [scrollY, setScrollY] = useState(0);
-
-//   useEffect(() => {
-//     const handleScroll = () => setScrollY(window.scrollY);
-//     window.addEventListener('scroll', handleScroll);
-//     return () => window.removeEventListener('scroll', handleScroll);
-//   }, []);
-
-//   const scrollToSection = (sectionId) => {
-//     document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-//   };
-
-//   // Custom styles for gradient effects not available in Bootstrap
-//   const customStyles = {
-//     gradientBg: {
-//       background: 'linear-gradient(135deg, #1e293b 0%, #1e3a8a 50%, #3730a3 100%)',
-//       minHeight: '100vh',
-//       color: 'white'
-//     },
-//     gradientText: {
-//       background: 'linear-gradient(to right, #60a5fa, #67e8f9)',
-//       backgroundClip: 'text',
-//       WebkitBackgroundClip: 'text',
-//       color: 'transparent'
-//     },
-//     heroGradientText: {
-//       background: 'linear-gradient(to right, white, #93c5fd, #67e8f9)',
-//       backgroundClip: 'text',
-//       WebkitBackgroundClip: 'text',
-//       color: 'transparent'
-//     },
-//     glassCard: {
-//       background: 'rgba(59, 130, 246, 0.1)',
-//       backdropFilter: 'blur(16px)',
-//       border: '1px solid rgba(255, 255, 255, 0.1)',
-//       borderRadius: '1rem'
-//     },
-//     floatingElement: {
-//       position: 'absolute',
-//       borderRadius: '50%',
-//       filter: 'blur(40px)',
-//       animation: 'pulse 2s infinite'
-//     },
-//     parallax: {
-//       transform: `translateY(${scrollY * 0.5}px)`
-//     }
-//   };
-
-//   // Bootstrap CDN link - you'll need to add this to your index.html
-//   useEffect(() => {
-//     // Add Bootstrap CSS if not already present
-//     if (!document.querySelector('link[href*="bootstrap"]')) {
-//       const link = document.createElement('link');
-//       link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
-//       link.rel = 'stylesheet';
-//       document.head.appendChild(link);
-//     }
-    
-//     // Add Bootstrap JS for mobile menu functionality
-//     if (!document.querySelector('script[src*="bootstrap"]')) {
-//       const script = document.createElement('script');
-//       script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
-//       script.async = true;
-//       document.head.appendChild(script);
-//     }
-//   }, []);
-
-//   return (
-//     <div style={customStyles.gradientBg}>
-//       {/* Hero Section */}
-//       <section id="home" className="d-flex align-items-center justify-content-center position-relative overflow-hidden" style={{minHeight: '100vh'}}>
-//         {/* Floating Elements */}
-//         <div style={{...customStyles.floatingElement, top: '120px', left: '40px', width: '80px', height: '80px', background: 'rgba(59, 130, 246, 0.2)'}}></div>
-//         <div style={{...customStyles.floatingElement, bottom: '80px', right: '40px', width: '128px', height: '128px', background: 'rgba(124, 58, 237, 0.2)', animationDelay: '1s'}}></div>
-//         <div style={{...customStyles.floatingElement, top: '50%', left: '80px', width: '64px', height: '64px', background: 'rgba(34, 211, 238, 0.2)', animationDelay: '0.5s'}}></div>
-
-//         <div className="container text-center" style={customStyles.parallax}>
-//           <div className="row justify-content-center">
-//             <div className="col-lg-10">
-//               <div className="mb-3">
-//                 <div className="mx-auto mb-4 d-flex align-items-center justify-content-center" 
-//                      style={{width: '192px', height: '192px', background: 'linear-gradient(135deg, #3b82f6, #7c3aed)', borderRadius: '50%', padding: '4px'}}>
-//                   <img 
-//                     src={manish}
-//                     alt="Manish Kumar - Industrial Leader"
-//                     className="w-100 h-100 rounded-circle"
-//                     style={{objectFit: 'cover'}}
-//                   />
-//                 </div>
-//               </div>
-              
-//               <h1 className="display-1 fw-bold mb-4" style={{...customStyles.heroGradientText, fontSize: 'clamp(3rem, 8vw, 6rem)'}}>
-//                 Manish Kumar
-//               </h1>
-              
-//               <p className="h3 mb-3 fw-light" style={{color: '#93c5fd'}}>
-//                 Cross-Functional Industrial Leader
-//               </p>
-              
-//               <p className="lead mb-5 text-light" style={{maxWidth: '800px', margin: '0 auto 3rem auto'}}>
-//                 30+ years of excellence spanning services, fertilizers, oil & gas, and power generation industries
-//               </p>
-
-//               <div className="d-flex flex-wrap justify-content-center gap-3 mb-5">
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Factory size={20} className="me-2" style={{color: '#60a5fa'}} />
-//                   <span>Power Generation</span>
-//                 </div>
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Zap size={20} className="me-2" style={{color: '#fbbf24'}} />
-//                   <span>2x660MW Operations</span>
-//                 </div>
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Award size={20} className="me-2" style={{color: '#34d399'}} />
-//                   <span>Adani Power Ltd</span>
-//                 </div>
-//               </div>
-
-//               <button
-//                 onClick={() => scrollToSection('about')}
-//                 className="btn btn-lg rounded-pill fw-semibold px-5 py-3"
-//                 style={{
-//                   background: 'linear-gradient(to right, #2563eb, #7c3aed)',
-//                   border: 'none',
-//                   color: 'white',
-//                   transition: 'all 0.3s ease'
-//                 }}
-//                 onMouseEnter={(e) => {
-//                   e.target.style.transform = 'scale(1.05)';
-//                   e.target.style.background = 'linear-gradient(to right, #1d4ed8, #6d28d9)';
-//                 }}
-//                 onMouseLeave={(e) => {
-//                   e.target.style.transform = 'scale(1)';
-//                   e.target.style.background = 'linear-gradient(to right, #2563eb, #7c3aed)';
-//                 }}
-//               >
-//                 Explore My Journey
-//                 <ChevronDown size={20} className="ms-2" />
-//               </button>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* About Section */}
-//       <section id="about" className="py-5">
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               About Me
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-          
-//           <div className="row align-items-center g-5">
-//             <div className="col-lg-6">
-//               <div className="space-y-4">
-//                 <p className="lead text-light">
-//                   As a seasoned industrial leader with over three decades of experience, I have dedicated my career to driving operational excellence across diverse sectors including services, fertilizers, oil & gas, and power generation.
-//                 </p>
-//                 <p className="lead text-light">
-//                   Currently, I oversee the operations and maintenance of a state-of-the-art 2x660MW supercritical thermal power plant at Adani Power Ltd, where I lead cross-functional teams to ensure optimal performance, safety, and efficiency.
-//                 </p>
-                
-//                 <div className="row g-3 mt-4">
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'}}>
-//                       <Calendar size={32} className="mb-2" style={{color: '#60a5fa'}} />
-//                       <div className="h2 fw-bold text-white">30+</div>
-//                       <small className="text-muted">Years Experience</small>
-//                     </div>
-//                   </div>
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'}}>
-//                       <Zap size={32} className="mb-2" style={{color: '#34d399'}} />
-//                       <div className="h2 fw-bold text-white">1320</div>
-//                       <small className="text-muted">MW Capacity</small>
-//                     </div>
-//                   </div>
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'}}>
-//                       <Users size={32} className="mb-2" style={{color: '#a855f7'}} />
-//                       <div className="h2 fw-bold text-white">4</div>
-//                       <small className="text-muted">Industries</small>
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             </div>
-            
-//             <div className="col-lg-6">
-//               <div className="p-5 rounded-4" style={customStyles.glassCard}>
-//                 <h3 className="h2 fw-bold mb-4 text-white">Core Competencies</h3>
-//                 <div className="d-flex flex-column gap-3">
-//                   {[
-//                     'Cross-functional Leadership',
-//                     'Operations Management',
-//                     'Plant Maintenance',
-//                     'Safety & Compliance',
-//                     'Team Development',
-//                     'Strategic Planning'
-//                   ].map((skill, index) => (
-//                     <div key={skill} className="d-flex align-items-center">
-//                       <div className="rounded-circle me-3" style={{width: '8px', height: '8px', background: 'linear-gradient(to right, #60a5fa, #67e8f9)'}}></div>
-//                       <span className="text-light">{skill}</span>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Experience Section */}
-//       <section id="experience" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Professional Journey
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-
-//           <div className="position-relative">
-//             <div className="position-absolute start-0 top-0 bottom-0 ms-4" style={{width: '2px', background: 'linear-gradient(to bottom, #3b82f6, #7c3aed)'}}></div>
-            
-//             <div className="d-flex flex-column gap-5">
-//               <div className="position-relative ps-5 ms-4">
-//                 <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-//                      style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)', borderColor: '#1e293b !important'}}></div>
-//                 <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-//                      onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-//                   <h3 className="h2 fw-bold text-white mb-2">Operations & Maintenance Leader</h3>
-//                   <p className="fw-semibold mb-3" style={{color: '#60a5fa'}}>Adani Power Ltd • Present</p>
-//                   <p className="text-light mb-3">
-//                     Currently overseeing operations and maintenance of 2x660MW supercritical thermal power plant, 
-//                     ensuring optimal performance, safety standards, and operational efficiency.
-//                   </p>
-//                   <div className="d-flex flex-wrap gap-2">
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(37, 99, 235, 0.2)', color: '#93c5fd'}}>Power Generation</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(34, 197, 94, 0.2)', color: '#86efac'}}>Operations</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(124, 58, 237, 0.2)', color: '#c4b5fd'}}>Maintenance</span>
-//                   </div>
-//                 </div>
-//               </div>
-
-//               <div className="position-relative ps-5 ms-4">
-//                 <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-//                      style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #34d399, #3b82f6)', borderColor: '#1e293b !important'}}></div>
-//                 <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-//                      onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-//                   <h3 className="h2 fw-bold text-white mb-2">Industrial Leadership Roles</h3>
-//                   <p className="fw-semibold mb-3" style={{color: '#34d399'}}>Various Organizations • 30+ Years</p>
-//                   <p className="text-light mb-3">
-//                     Extensive cross-functional leadership experience across services, fertilizers, oil & gas industries, 
-//                     driving operational excellence and team development.
-//                   </p>
-//                   <div className="d-flex flex-wrap gap-2">
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 88, 12, 0.2)', color: '#fed7aa'}}>Oil & Gas</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 179, 8, 0.2)', color: '#fef08a'}}>Fertilizers</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(8, 145, 178, 0.2)', color: '#a5f3fc'}}>Services</span>
-//                   </div>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Skills Section */}
-//       <section id="skills" className="py-5">
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Expertise & Skills
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-
-//           <div className="row g-4">
-//             {[
-//               {
-//                 icon: <Factory size={48} style={{color: '#60a5fa'}} />,
-//                 title: 'Plant Operations',
-//                 description: 'Expert in managing large-scale industrial operations with focus on efficiency and safety.',
-//                 skill: 'Power Generation',
-//                 level: '90%',
-//                 gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'
-//               },
-//               {
-//                 icon: <Users size={48} style={{color: '#34d399'}} />,
-//                 title: 'Team Leadership',
-//                 description: 'Proven ability to lead and develop cross-functional teams across multiple industries.',
-//                 skill: 'Leadership',
-//                 level: '100%',
-//                 gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'
-//               },
-//               {
-//                 icon: <Wrench size={48} style={{color: '#a855f7'}} />,
-//                 title: 'Maintenance Management',
-//                 description: 'Strategic maintenance planning and execution for optimal plant performance.',
-//                 skill: 'Maintenance',
-//                 level: '85%',
-//                 gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'
-//               }
-//             ].map((item, index) => (
-//               <div key={index} className="col-lg-4 col-md-6">
-//                 <div className="p-4 rounded-4 h-100" 
-//                      style={{...customStyles.glassCard, background: item.gradient, transition: 'transform 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
-//                      onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}>
-//                   <div className="mb-3">{item.icon}</div>
-//                   <h3 className="h4 fw-bold text-white mb-3">{item.title}</h3>
-//                   <p className="text-light mb-4">{item.description}</p>
-//                   <div>
-//                     <div className="d-flex justify-content-between small mb-2">
-//                       <span>{item.skill}</span>
-//                       <span>Expert</span>
-//                     </div>
-//                     <div className="progress" style={{height: '8px', background: '#374151'}}>
-//                       <div className="progress-bar rounded-pill" 
-//                            style={{width: item.level, background: 'linear-gradient(to right, #3b82f6, #67e8f9)'}}></div>
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             ))}
-//           </div>
-
-//           <div className="row g-4 mt-4">
-//             <div className="col-lg-6">
-//               <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(220, 38, 38, 0.1))'}}>
-//                 <h3 className="h4 fw-bold text-white mb-4">Industries</h3>
-//                 <div className="row g-3">
-//                   {[
-//                     { icon: <Globe size={32} style={{color: '#fb923c'}} />, label: 'Services' },
-//                     { icon: <Factory size={32} style={{color: '#fbbf24'}} />, label: 'Fertilizers' },
-//                     { icon: <Zap size={32} style={{color: '#60a5fa'}} />, label: 'Oil & Gas' },
-//                     { icon: <BarChart3 size={32} style={{color: '#34d399'}} />, label: 'Power' }
-//                   ].map((industry, index) => (
-//                     <div key={index} className="col-6">
-//                       <div className="text-center p-3 rounded" style={{background: 'rgba(255, 255, 255, 0.05)'}}>
-//                         <div className="mb-2">{industry.icon}</div>
-//                         <small className="text-light">{industry.label}</small>
-//                       </div>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-
-//             <div className="col-lg-6">
-//               <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(59, 130, 246, 0.1))'}}>
-//                 <h3 className="h4 fw-bold text-white mb-4">Key Achievements</h3>
-//                 <div className="d-flex flex-column gap-3">
-//                   {[
-//                     'Leading operations of 1320MW power generation facility',
-//                     '30+ years of cross-industry leadership excellence',
-//                     'Expertise in supercritical thermal power technology'
-//                   ].map((achievement, index) => (
-//                     <div key={index} className="d-flex align-items-start">
-//                       <Award size={20} className="me-3 mt-1 flex-shrink-0" style={{color: '#67e8f9'}} />
-//                       <small className="text-light">{achievement}</small>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Contact Section */}
-//       <section id="contact" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Let's Connect
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-          
-//           <div className="row justify-content-center">
-//             <div className="col-lg-8">
-//               <p className="lead text-center text-light mb-5">
-//                 Ready to discuss industrial excellence, operational strategies, or leadership opportunities? 
-//                 I'd love to connect and explore how we can work together.
-//               </p>
-
-//               <div className="row g-4 mb-5 text-white">
-//   {[
-//     { 
-//       icon: <Mail size={32} style={{ color: '#60a5fa' }} />, 
-//       title: 'Email', 
-//       description: 'srivastavamanishk@rediffmail.com', 
-//       gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))' 
-//     },
-//     { 
-//       icon: <Phone size={32} style={{ color: '#34d399' }} />, 
-//       title: 'Phone', 
-//       description: '+91 7747013565', 
-//       gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))' 
-//     },
-//     { 
-//       icon: <MapPin size={32} style={{ color: '#a855f7' }} />, 
-//       title: 'Location', 
-//       description: 'Open to opportunities', 
-//       gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))' 
-//     }
-//   ].map((contact, index) => (
-//     <div key={index} className="col-lg-4 col-md-6">
-//       <div
-//         className="text-center p-4 rounded-4"
-//         style={{
-//           ...customStyles.glassCard,
-//           background: contact.gradient,
-//           transition: 'all 0.3s ease',
-//           border: '1px solid rgba(255, 255, 255, 0.1)',
-//         }}
-//         onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)')}
-//         onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)')}
-//       >
-//         <div className="mb-3">{contact.icon}</div>
-//         <h3 className="h5 fw-semibold text-white mb-2">{contact.title}</h3>
-//         <small className="text-white">{contact.description}</small>
-//       </div>
-//     </div>
-//   ))}
-// </div>
-
-
-
-
-//               <div className="text-center">
-//                 <div className="d-flex justify-content-center gap-3">
-//                   <a 
-//   href="https://www.linkedin.com/in/manish-kumar-ba6bb08" 
-//   target="_blank" 
-//   rel="noopener noreferrer"
-// >
-//   <button 
-//     className="btn btn-lg rounded-circle p-3" 
-//     style={{
-//       background: 'linear-gradient(to right, #2563eb, #7c3aed)', 
-//       border: 'none', 
-//       color: 'white',
-//       width: '64px', 
-//       height: '64px',
-//       transition: 'transform 0.2s ease'
-//     }}
-//     onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-//     onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-//   >
-//     <Linkedin size={24} />
-//   </button>
-// </a>
-//                   <button className="btn btn-lg rounded-circle p-3"
-//                           style={{background: 'linear-gradient(to right, #4b5563, #6b7280)', border: 'none', width: '64px', height: '64px'}}
-//                           onMouseEnter={(e) => e.target.style.transform = 'scale(1.1)'}
-//                           onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}>
-//                     <Mail size={24} />
-//                   </button>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Footer */}
-//       <footer className="py-4 border-top" style={{borderColor: 'rgba(255, 255, 255, 0.1) !important'}}>
-//         <div className="container text-center">
-//           <p className="text-grey mb-2">
-//             © 2024 Manish Kumar. Cross-functional leader dedicated to industrial excellence.
-//           </p>
-//           <p className="small text-grey">
-//             Currently overseeing 2x660MW supercritical thermal power plant operations at Adani Power Ltd.
-//           </p>
-//         </div>
-//       </footer>
-//     </div>
-//   );
-// };
-
-// export default Portfolio;
-// import React, { useState, useEffect } from 'react';
-// import { ChevronDown, Mail, Phone, MapPin, Calendar, Award, Users, Zap, Factory, Wrench, BarChart3, Globe, Linkedin, Github } from 'lucide-react';
-// import manish from './manish.jpg'; // Ensure you have a manish.jpg image in the src folder
-
-// const Portfolio = () => {
-//   const [scrollY, setScrollY] = useState(0);
-//   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-//   const [isLoading, setIsLoading] = useState(false);
-//   const [result, setResult] = useState('');
-
-//   useEffect(() => {
-//     const handleScroll = () => setScrollY(window.scrollY);
-//     window.addEventListener('scroll', handleScroll);
-//     return () => window.removeEventListener('scroll', handleScroll);
-//   }, []);
-
-//   const scrollToSection = (sectionId) => {
-//     document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-//   };
-
-//   const handleInputChange = (e) => {
-//     const { name, value } = e.target;
-//     setFormData(prevData => ({ ...prevData, [name]: value }));
-//   };
-
-//   const onSubmit = async (event) => {
-//     event.preventDefault();
-//     setResult('Sending....');
-//     setIsLoading(true);
-
-//     // This is a placeholder for your actual form submission logic (e.g., using a service like Formspree, EmailJS, or a backend).
-//     // The following code simulates a network request.
-//     try {
-//       await new Promise(resolve => setTimeout(resolve, 2000));
-//       setResult('Message Sent Successfully!');
-//       setFormData({ name: '', email: '', message: '' });
-//     } catch (error) {
-//       setResult('Failed to send message. Please try again.');
-//     } finally {
-//       setIsLoading(false);
-//     }
-//   };
-
-//   // Custom styles for gradient effects not available in Bootstrap
-//   const customStyles = {
-//     gradientBg: {
-//       background: 'linear-gradient(135deg, #1e293b 0%, #1e3a8a 50%, #3730a3 100%)',
-//       minHeight: '100vh',
-//       color: 'white'
-//     },
-//     gradientText: {
-//       background: 'linear-gradient(to right, #60a5fa, #67e8f9)',
-//       backgroundClip: 'text',
-//       WebkitBackgroundClip: 'text',
-//       color: 'transparent'
-//     },
-//     heroGradientText: {
-//       background: 'linear-gradient(to right, white, #93c5fd, #67e8f9)',
-//       backgroundClip: 'text',
-//       WebkitBackgroundClip: 'text',
-//       color: 'transparent'
-//     },
-//     glassCard: {
-//       background: 'rgba(59, 130, 246, 0.1)',
-//       backdropFilter: 'blur(16px)',
-//       border: '1px solid rgba(255, 255, 255, 0.1)',
-//       borderRadius: '1rem'
-//     },
-//     floatingElement: {
-//       position: 'absolute',
-//       borderRadius: '50%',
-//       filter: 'blur(40px)',
-//       animation: 'pulse 2s infinite'
-//     },
-//     parallax: {
-//       transform: `translateY(${scrollY * 0.5}px)`
-//     }
-//   };
-
-//   // Bootstrap CDN link - you'll need to add this to your index.html
-//   useEffect(() => {
-//     // Add Bootstrap CSS if not already present
-//     if (!document.querySelector('link[href*="bootstrap"]')) {
-//       const link = document.createElement('link');
-//       link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
-//       link.rel = 'stylesheet';
-//       document.head.appendChild(link);
-//     }
-    
-//     // Add Bootstrap JS for mobile menu functionality
-//     if (!document.querySelector('script[src*="bootstrap"]')) {
-//       const script = document.createElement('script');
-//       script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
-//       script.async = true;
-//       document.head.appendChild(script);
-//     }
-//   }, []);
-
-//   return (
-//     <div style={customStyles.gradientBg}>
-//       {/* Hero Section */}
-//       <section id="home" className="d-flex align-items-center justify-content-center position-relative overflow-hidden" style={{minHeight: '100vh'}}>
-//         {/* Floating Elements */}
-//         <div style={{...customStyles.floatingElement, top: '120px', left: '40px', width: '80px', height: '80px', background: 'rgba(59, 130, 246, 0.2)'}}></div>
-//         <div style={{...customStyles.floatingElement, bottom: '80px', right: '40px', width: '128px', height: '128px', background: 'rgba(124, 58, 237, 0.2)', animationDelay: '1s'}}></div>
-//         <div style={{...customStyles.floatingElement, top: '50%', left: '80px', width: '64px', height: '64px', background: 'rgba(34, 211, 238, 0.2)', animationDelay: '0.5s'}}></div>
-
-//         <div className="container text-center" style={customStyles.parallax}>
-//           <div className="row justify-content-center">
-//             <div className="col-lg-10">
-//               <div className="mb-3">
-//                 <div className="mx-auto mb-4 d-flex align-items-center justify-content-center" 
-//                      style={{width: '192px', height: '192px', background: 'linear-gradient(135deg, #3b82f6, #7c3aed)', borderRadius: '50%', padding: '4px'}}>
-//                   <img 
-//                     src={manish}
-//                     alt="Manish Kumar - Industrial Leader"
-//                     className="w-100 h-100 rounded-circle"
-//                     style={{objectFit: 'cover'}}
-//                   />
-//                 </div>
-//               </div>
-              
-//               <h1 className="display-1 fw-bold mb-4" style={{...customStyles.heroGradientText, fontSize: 'clamp(3rem, 8vw, 6rem)'}}>
-//                 Manish Kumar
-//               </h1>
-              
-//               <p className="h3 mb-3 fw-light" style={{color: '#93c5fd'}}>
-//                 Cross-Functional Industrial Leader
-//               </p>
-              
-//               <p className="lead mb-5 text-light" style={{maxWidth: '800px', margin: '0 auto 3rem auto'}}>
-//                 30+ years of excellence spanning services, fertilizers, oil & gas, and power generation industries
-//               </p>
-
-//               <div className="d-flex flex-wrap justify-content-center gap-3 mb-5">
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Factory size={20} className="me-2" style={{color: '#60a5fa'}} />
-//                   <span>Power Generation</span>
-//                 </div>
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Zap size={20} className="me-2" style={{color: '#fbbf24'}} />
-//                   <span>2x660MW Operations</span>
-//                 </div>
-//                 <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-//                   <Award size={20} className="me-2" style={{color: '#34d399'}} />
-//                   <span>Adani Power Ltd</span>
-//                 </div>
-//               </div>
-
-//               <button
-//                 onClick={() => scrollToSection('about')}
-//                 className="btn btn-lg rounded-pill fw-semibold px-5 py-3"
-//                 style={{
-//                   background: 'linear-gradient(to right, #2563eb, #7c3aed)',
-//                   border: 'none',
-//                   color: 'white',
-//                   transition: 'all 0.3s ease'
-//                 }}
-//                 onMouseEnter={(e) => {
-//                   e.target.style.transform = 'scale(1.05)';
-//                   e.target.style.background = 'linear-gradient(to right, #1d4ed8, #6d28d9)';
-//                 }}
-//                 onMouseLeave={(e) => {
-//                   e.target.style.transform = 'scale(1)';
-//                   e.target.style.background = 'linear-gradient(to right, #2563eb, #7c3aed)';
-//                 }}
-//               >
-//                 Explore My Journey
-//                 <ChevronDown size={20} className="ms-2" />
-//               </button>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* About Section */}
-//       <section id="about" className="py-5">
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               About Me
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-          
-//           <div className="row align-items-center g-5">
-//             <div className="col-lg-6">
-//               <div className="space-y-4">
-//                 <p className="lead text-light">
-//                   As a seasoned industrial leader with over three decades of experience, I have dedicated my career to driving operational excellence across diverse sectors including services, fertilizers, oil & gas, and power generation.
-//                 </p>
-//                 <p className="lead text-light">
-//                   Currently, I oversee the operations and maintenance of a state-of-the-art 2x660MW supercritical thermal power plant at Adani Power Ltd, where I lead cross-functional teams to ensure optimal performance, safety, and efficiency.
-//                 </p>
-                
-//                 <div className="row g-3 mt-4">
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'}}>
-//                       <Calendar size={32} className="mb-2" style={{color: '#60a5fa'}} />
-//                       <div className="h2 fw-bold text-white">30+</div>
-//                       <small className="text-muted">Years Experience</small>
-//                     </div>
-//                   </div>
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'}}>
-//                       <Zap size={32} className="mb-2" style={{color: '#34d399'}} />
-//                       <div className="h2 fw-bold text-white">1320</div>
-//                       <small className="text-muted">MW Capacity</small>
-//                     </div>
-//                   </div>
-//                   <div className="col-sm-4">
-//                     <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'}}>
-//                       <Users size={32} className="mb-2" style={{color: '#a855f7'}} />
-//                       <div className="h2 fw-bold text-white">4</div>
-//                       <small className="text-muted">Industries</small>
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             </div>
-            
-//             <div className="col-lg-6">
-//               <div className="p-5 rounded-4" style={customStyles.glassCard}>
-//                 <h3 className="h2 fw-bold mb-4 text-white">Core Competencies</h3>
-//                 <div className="d-flex flex-column gap-3">
-//                   {[
-//                     'Cross-functional Leadership',
-//                     'Operations Management',
-//                     'Plant Maintenance',
-//                     'Safety & Compliance',
-//                     'Team Development',
-//                     'Strategic Planning'
-//                   ].map((skill, index) => (
-//                     <div key={skill} className="d-flex align-items-center">
-//                       <div className="rounded-circle me-3" style={{width: '8px', height: '8px', background: 'linear-gradient(to right, #60a5fa, #67e8f9)'}}></div>
-//                       <span className="text-light">{skill}</span>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Experience Section */}
-//       <section id="experience" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Professional Journey
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-
-//           <div className="position-relative">
-//             <div className="position-absolute start-0 top-0 bottom-0 ms-4" style={{width: '2px', background: 'linear-gradient(to bottom, #3b82f6, #7c3aed)'}}></div>
-            
-//             <div className="d-flex flex-column gap-5">
-//               <div className="position-relative ps-5 ms-4">
-//                 <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-//                      style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)', borderColor: '#1e293b !important'}}></div>
-//                 <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-//                      onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-//                   <h3 className="h2 fw-bold text-white mb-2">Operations & Maintenance Leader</h3>
-//                   <p className="fw-semibold mb-3" style={{color: '#60a5fa'}}>Adani Power Ltd • Present</p>
-//                   <p className="text-light mb-3">
-//                     Currently overseeing operations and maintenance of 2x660MW supercritical thermal power plant, 
-//                     ensuring optimal performance, safety standards, and operational efficiency.
-//                   </p>
-//                   <div className="d-flex flex-wrap gap-2">
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(37, 99, 235, 0.2)', color: '#93c5fd'}}>Power Generation</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(34, 197, 94, 0.2)', color: '#86efac'}}>Operations</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(124, 58, 237, 0.2)', color: '#c4b5fd'}}>Maintenance</span>
-//                   </div>
-//                 </div>
-//               </div>
-
-//               <div className="position-relative ps-5 ms-4">
-//                 <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-//                      style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #34d399, #3b82f6)', borderColor: '#1e293b !important'}}></div>
-//                 <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-//                      onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-//                   <h3 className="h2 fw-bold text-white mb-2">Industrial Leadership Roles</h3>
-//                   <p className="fw-semibold mb-3" style={{color: '#34d399'}}>Various Organizations • 30+ Years</p>
-//                   <p className="text-light mb-3">
-//                     Extensive cross-functional leadership experience across services, fertilizers, oil & gas industries, 
-//                     driving operational excellence and team development.
-//                   </p>
-//                   <div className="d-flex flex-wrap gap-2">
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 88, 12, 0.2)', color: '#fed7aa'}}>Oil & Gas</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 179, 8, 0.2)', color: '#fef08a'}}>Fertilizers</span>
-//                     <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(8, 145, 178, 0.2)', color: '#a5f3fc'}}>Services</span>
-//                   </div>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Skills Section */}
-//       <section id="skills" className="py-5">
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Expertise & Skills
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-
-//           <div className="row g-4">
-//             {[
-//               {
-//                 icon: <Factory size={48} style={{color: '#60a5fa'}} />,
-//                 title: 'Plant Operations',
-//                 description: 'Expert in managing large-scale industrial operations with focus on efficiency and safety.',
-//                 skill: 'Power Generation',
-//                 level: '90%',
-//                 gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'
-//               },
-//               {
-//                 icon: <Users size={48} style={{color: '#34d399'}} />,
-//                 title: 'Team Leadership',
-//                 description: 'Proven ability to lead and develop cross-functional teams across multiple industries.',
-//                 skill: 'Leadership',
-//                 level: '100%',
-//                 gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'
-//               },
-//               {
-//                 icon: <Wrench size={48} style={{color: '#a855f7'}} />,
-//                 title: 'Maintenance Management',
-//                 description: 'Strategic maintenance planning and execution for optimal plant performance.',
-//                 skill: 'Maintenance',
-//                 level: '85%',
-//                 gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'
-//               }
-//             ].map((item, index) => (
-//               <div key={index} className="col-lg-4 col-md-6">
-//                 <div className="p-4 rounded-4 h-100" 
-//                      style={{...customStyles.glassCard, background: item.gradient, transition: 'transform 0.3s ease'}}
-//                      onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
-//                      onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}>
-//                   <div className="mb-3">{item.icon}</div>
-//                   <h3 className="h4 fw-bold text-white mb-3">{item.title}</h3>
-//                   <p className="text-light mb-4">{item.description}</p>
-//                   <div>
-//                     <div className="d-flex justify-content-between small mb-2">
-//                       <span>{item.skill}</span>
-//                       <span>Expert</span>
-//                     </div>
-//                     <div className="progress" style={{height: '8px', background: '#374151'}}>
-//                       <div className="progress-bar rounded-pill" 
-//                            style={{width: item.level, background: 'linear-gradient(to right, #3b82f6, #67e8f9)'}}></div>
-//                     </div>
-//                   </div>
-//                 </div>
-//               </div>
-//             ))}
-//           </div>
-
-//           <div className="row g-4 mt-4">
-//             <div className="col-lg-6">
-//               <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(220, 38, 38, 0.1))'}}>
-//                 <h3 className="h4 fw-bold text-white mb-4">Industries</h3>
-//                 <div className="row g-3">
-//                   {[
-//                     { icon: <Globe size={32} style={{color: '#fb923c'}} />, label: 'Services' },
-//                     { icon: <Factory size={32} style={{color: '#fbbf24'}} />, label: 'Fertilizers' },
-//                     { icon: <Zap size={32} style={{color: '#60a5fa'}} />, label: 'Oil & Gas' },
-//                     { icon: <BarChart3 size={32} style={{color: '#34d399'}} />, label: 'Power' }
-//                   ].map((industry, index) => (
-//                     <div key={index} className="col-6">
-//                       <div className="text-center p-3 rounded" style={{background: 'rgba(255, 255, 255, 0.05)'}}>
-//                         <div className="mb-2">{industry.icon}</div>
-//                         <small className="text-light">{industry.label}</small>
-//                       </div>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-
-//             <div className="col-lg-6">
-//               <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(59, 130, 246, 0.1))'}}>
-//                 <h3 className="h4 fw-bold text-white mb-4">Key Achievements</h3>
-//                 <div className="d-flex flex-column gap-3">
-//                   {[
-//                     'Leading operations of 1320MW power generation facility',
-//                     '30+ years of cross-industry leadership excellence',
-//                     'Expertise in supercritical thermal power technology'
-//                   ].map((achievement, index) => (
-//                     <div key={index} className="d-flex align-items-start">
-//                       <Award size={20} className="me-3 mt-1 flex-shrink-0" style={{color: '#67e8f9'}} />
-//                       <small className="text-light">{achievement}</small>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* Contact Section */}
-//       <section id="contact" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-//         <div className="container">
-//           <div className="text-center mb-5">
-//             <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-//               Let's Connect
-//             </h2>
-//             <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-//           </div>
-          
-//           <div className="row justify-content-center">
-//             <div className="col-lg-8">
-//               <p className="lead text-center text-light mb-5">
-//                 Ready to discuss industrial excellence, operational strategies, or leadership opportunities? 
-//                 I'd love to connect and explore how we can work together.
-//               </p>
-
-//               <div className="row g-4 mb-5 text-white">
-//                 {[
-//                   { 
-//                     icon: <Mail size={32} style={{ color: '#60a5fa' }} />, 
-//                     title: 'Email', 
-//                     description: 'srivastavamanishk@rediffmail.com', 
-//                     gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))' 
-//                   },
-//                   { 
-//                     icon: <Phone size={32} style={{ color: '#34d399' }} />, 
-//                     title: 'Phone', 
-//                     description: '+91 7747013565', 
-//                     gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))' 
-//                   },
-//                   { 
-//                     icon: <MapPin size={32} style={{ color: '#a855f7' }} />, 
-//                     title: 'Location', 
-//                     description: 'Open to opportunities', 
-//                     gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))' 
-//                   }
-//                 ].map((contact, index) => (
-//                   <div key={index} className="col-lg-4 col-md-6">
-//                     <div
-//                       className="text-center p-4 rounded-4"
-//                       style={{
-//                         ...customStyles.glassCard,
-//                         background: contact.gradient,
-//                         transition: 'all 0.3s ease',
-//                         border: '1px solid rgba(255, 255, 255, 0.1)',
-//                       }}
-//                       onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)')}
-//                       onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)')}
-//                     >
-//                       <div className="mb-3">{contact.icon}</div>
-//                       <h3 className="h5 fw-semibold text-white mb-2">{contact.title}</h3>
-//                       <small className="text-white">{contact.description}</small>
-//                     </div>
-//                   </div>
-//                 ))}
-//               </div>
-
-//               <div className="text-center">
-//                 <div className="d-flex justify-content-center gap-3">
-//                   <a 
-//                     href="https://www.linkedin.com/in/manish-kumar-ba6bb08" 
-//                     target="_blank" 
-//                     rel="noopener noreferrer"
-//                   >
-//                     <button 
-//                       className="btn btn-lg rounded-circle p-3" 
-//                       style={{
-//                         background: 'linear-gradient(to right, #2563eb, #7c3aed)', 
-//                         border: 'none', 
-//                         color: 'white',
-//                         width: '64px', 
-//                         height: '64px',
-//                         transition: 'transform 0.2s ease'
-//                       }}
-//                       onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-//                       onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-//                     >
-//                       <Linkedin size={24} />
-//                     </button>
-//                   </a>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-        
-//         {/* Contact Form Section */}
-//         <div className="container mt-5">
-//             <div className="row justify-content-center">
-//                 <div className="col-lg-8">
-//                     <div className="p-5 rounded-4" style={customStyles.glassCard}>
-//                         <h3 className="h2 fw-bold mb-4 text-white text-center">Send Me a Message</h3>
-//                         <form onSubmit={onSubmit}>
-//                             <div className="mb-3">
-//                                 <label htmlFor="name" className="form-label text-light">Full Name</label>
-//                                 <input
-//                                     type="text"
-//                                     className="form-control"
-//                                     id="name"
-//                                     name="name"
-//                                     value={formData.name}
-//                                     onChange={handleInputChange}
-//                                     required
-//                                 />
-//                             </div>
-//                             <div className="mb-3">
-//                                 <label htmlFor="email" className="form-label text-light">Email Address</label>
-//                                 <input
-//                                     type="email"
-//                                     className="form-control"
-//                                     id="email"
-//                                     name="email"
-//                                     value={formData.email}
-//                                     onChange={handleInputChange}
-//                                     required
-//                                 />
-//                             </div>
-//                             <div className="mb-4">
-//                                 <label htmlFor="message" className="form-label text-light">Your Message</label>
-//                                 <textarea
-//                                     className="form-control"
-//                                     id="message"
-//                                     name="message"
-//                                     rows="5"
-//                                     value={formData.message}
-//                                     onChange={handleInputChange}
-//                                     required
-//                                 ></textarea>
-//                             </div>
-//                             <div className="text-center">
-//                                 <button 
-//                                     type="submit" 
-//                                     className="btn btn-primary rounded-pill px-5 py-3"
-//                                     disabled={isLoading}
-//                                 >
-//                                     {isLoading ? (
-//                                         <>
-//                                             <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-//                                             Sending...
-//                                         </>
-//                                     ) : (
-//                                         <>
-//                                             <Mail size={24} className="me-2" />
-//                                             Send Message
-//                                         </>
-//                                     )}
-//                                 </button>
-//                             </div>
-//                             {result && (
-//                                 <div className={`alert ${result.includes('Successfully') ? 'alert-success' : 'alert-danger'} mt-3 text-center`}>
-//                                     {result}
-//                                 </div>
-//                             )}
-//                         </form>
-//                     </div>
-//                 </div>
-//             </div>
-//         </div>
-//       </section>
-
-//       {/* Footer */}
-//       <footer className="py-4 border-top" style={{borderColor: 'rgba(255, 255, 255, 0.1) !important'}}>
-//         <div className="container text-center">
-//           <p className="text-grey mb-2">
-//             © 2024 Manish Kumar. Cross-functional leader dedicated to industrial excellence.
-//           </p>
-//           <p className="small text-grey">
-//             Currently overseeing 2x660MW supercritical thermal power plant operations at Adani Power Ltd.
-//           </p>
-//         </div>
-//       </footer>
-//     </div>
-//   );
-// };
-
-// export default Portfolio;
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, Mail, Phone, MapPin, Calendar, Award, Users, Zap, Factory, Wrench, BarChart3, Globe, Linkedin, Github } from 'lucide-react';
-import manish from './manish.jpg'; // Ensure you have a manish.jpg image in the src folder
+import { Mail, Phone, Linkedin, Github, ExternalLink, Award, TrendingUp, Users, Code, BarChart3, Brain, MapPin, Calendar, Briefcase, GraduationCap } from 'lucide-react';
 
-const Portfolio = () => {
-  const [scrollY, setScrollY] = useState(0);
+const ExecutivePortfolio = () => {
+  const [activeSection, setActiveSection] = useState('about');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isLoading, setIsLoading] = useState(false);
-  const [result, setResult] = useState('');
-
-  // Web3Forms Access Key
-  const accessKey = "b0a9b682-f14d-46fd-a7b1-6ced4931403e"; 
+  const [formStatus, setFormStatus] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const link = document.createElement('link');
+    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll('section[id]').forEach(section => {
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prevData => ({ ...prevData, [name]: value }));
-  };
-
-  const onSubmit = async (event) => {
-    event.preventDefault();
-    setResult('Sending....');
-    setIsLoading(true);
-
-    const data = {
-      ...formData,
-      access_key: accessKey,
-    };
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const json = await response.json();
-
-      if (json.success) {
-        setResult('Message Sent Successfully!');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        console.error("Web3Forms error:", json.message);
-        setResult('Failed to send message. Please try again.');
-      }
-    } catch (error) {
-      console.error("Submission error:", error);
-      setResult('Failed to send message. Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Custom styles for gradient effects not available in Bootstrap
-  const customStyles = {
-    gradientBg: {
-      background: 'linear-gradient(135deg, #1e293b 0%, #1e3a8a 50%, #3730a3 100%)',
-      minHeight: '100vh',
-      color: 'white'
-    },
-    gradientText: {
-      background: 'linear-gradient(to right, #60a5fa, #67e8f9)',
-      backgroundClip: 'text',
-      WebkitBackgroundClip: 'text',
-      color: 'transparent'
-    },
-    heroGradientText: {
-      background: 'linear-gradient(to right, white, #93c5fd, #67e8f9)',
-      backgroundClip: 'text',
-      WebkitBackgroundClip: 'text',
-      color: 'transparent'
-    },
-    glassCard: {
-      background: 'rgba(59, 130, 246, 0.1)',
-      backdropFilter: 'blur(16px)',
-      border: '1px solid rgba(255, 255, 255, 0.1)',
-      borderRadius: '1rem'
-    },
-    floatingElement: {
-      position: 'absolute',
-      borderRadius: '50%',
-      filter: 'blur(40px)',
-      animation: 'pulse 2s infinite'
-    },
-    parallax: {
-      transform: `translateY(${scrollY * 0.5}px)`
-    }
-  };
-
-  // Bootstrap CDN link - you'll need to add this to your index.html
-  useEffect(() => {
-    // Add Bootstrap CSS if not already present
-    if (!document.querySelector('link[href*="bootstrap"]')) {
-      const link = document.createElement('link');
-      link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css';
-      link.rel = 'stylesheet';
-      document.head.appendChild(link);
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setFormStatus('sending');
     
-    // Add Bootstrap JS for mobile menu functionality
-    if (!document.querySelector('script[src*="bootstrap"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
-      script.async = true;
-      document.head.appendChild(script);
+    const payload = { ...formData, access_key: 'b0a9b682-f14d-46fd-a7b1-6ced4931403e' };
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setFormStatus(''), 3000);
+      } else {
+        setFormStatus('error');
+      }
+    } catch {
+      setFormStatus('error');
     }
-  }, []);
+  };
+
+  const achievements = [
+    { icon: <Award size={24} />, metric: 'Amazon ML', label: 'Summer 2025 Intern', color: '#FF9900' },
+    { icon: <TrendingUp size={24} />, metric: 'Production', label: 'Backend Systems', color: '#10B981' },
+    { icon: <Brain size={24} />, metric: 'IIT Madras', label: 'Product Training', color: '#3B82F6' },
+    { icon: <BarChart3 size={24} />, metric: 'Enterprise', label: 'Analytics @ Adani', color: '#8B5CF6' }
+  ];
+
+  const experiences = [
+    {
+      role: 'Product Management Trainee',
+      company: 'IIT Madras',
+      period: 'Nov 2025 - Present',
+      location: 'Remote',
+      highlights: [
+        'Intensive product strategy and analytics training from premier institution',
+        'Cross-functional exercises in UX design, market research, and product development',
+        'Working on real-world case studies with industry mentors and product leaders'
+      ],
+      tags: ['Product Strategy', 'Analytics', 'UX Design', 'Market Research']
+    },
+    {
+      role: 'Amazon ML Summer Intern',
+      company: 'Amazon',
+      period: 'August 2025',
+      location: 'Remote',
+      highlights: [
+        'Selected for competitive ML internship program focused on applied machine learning at scale',
+        'Working on scalable ML systems and model optimization for production environments',
+        'Collaborating with senior engineers on cutting-edge AI infrastructure and deployment'
+      ],
+      tags: ['Machine Learning', 'Python', 'Scalability', 'Model Optimization']
+    },
+    
+    {
+      role: 'Backend Development Intern',
+      company: 'Kidjig',
+      period: 'May 2025 - July 2025',
+      location: 'Remote',
+      highlights: [
+        'Architected production backend integrating Whisper & ElevenLabs APIs for voice intelligence',
+        'Fine-tuned LLMs for improved voice classification, deployed to live product environment',
+        'Built scalable MERN stack APIs with FFmpeg for multimedia processing at scale',
+        'Developed comprehensive API documentation and maintained 99.9% uptime'
+      ],
+      tags: ['Node.js', 'MongoDB', 'LLMs', 'APIs', 'FastAPI']
+    },
+    {
+      role: 'Power BI Analytics Intern',
+      company: 'Adani Power Plant',
+      period: 'Dec 2024 - Jan 2025',
+      location: 'On-site',
+      highlights: [
+        'Developed enterprise dashboards visualizing plant operations for 500+ stakeholders',
+        'Implemented advanced DAX calculations for real-time operational metrics and insights',
+        'Improved decision-making efficiency by 20% through data-driven visualizations'
+      ],
+      tags: ['Power BI', 'DAX', 'Data Visualization', 'SQL']
+    }
+  ];
+
+  const projects = [
+    {
+      title: 'Voice Intelligence Platform',
+      subtitle: 'Production ML System @ Kidjig',
+      description: 'Engineered end-to-end backend system integrating OpenAI Whisper and ElevenLabs APIs. Fine-tuned LLMs for enhanced voice classification accuracy, deployed to production serving active users with real-time processing capabilities.',
+      impact: 'Production Live',
+      tech: ['Python', 'FastAPI', 'MongoDB', 'LLMs', 'Docker', 'Whisper AI']
+    },
+    {
+      title: 'Enterprise Analytics Dashboard',
+      subtitle: 'Power Plant Operations @ Adani',
+      description: 'Built comprehensive Power BI dashboards for plant operations monitoring. Implemented advanced DAX calculations for KPIs across generation, maintenance, and efficiency metrics, serving 500+ daily users.',
+      impact: 'Active Users',
+      tech: ['Power BI', 'DAX', 'SQL', 'Data Modeling', 'ETL']
+    },
+    {
+      title: 'Hospital Management System',
+      subtitle: 'Full-Stack Healthcare Platform',
+      description: 'Developed secure CRUD application with role-based access control, patient records management, and appointment scheduling. RESTful API architecture with JWT authentication and comprehensive audit logging.',
+      impact: 'Full-Stack Demo',
+      tech: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT']
+    },
+    {
+      title: 'Network Security ML Model',
+      subtitle: 'DDoS Attack Detection System',
+      description: 'Trained ML model for real-time DDoS detection using packet-level features. Achieved 96% accuracy on benchmark datasets through advanced feature engineering and ensemble methods with low latency.',
+      impact: '96% Accuracy',
+      tech: ['Python', 'Scikit-learn', 'Pandas', 'ML', 'Feature Engineering']
+    }
+  ];
+
+  const skills = {
+    'Backend & APIs': ['Python', 'Node.js', 'FastAPI', 'Express.js', 'MongoDB', 'PostgreSQL', 'RESTful APIs', 'Microservices'],
+    'Machine Learning': ['TensorFlow', 'PyTorch', 'Scikit-learn', 'LLMs', 'Fine-tuning', 'Model Deployment', 'OpenAI APIs'],
+    'Product & Analytics': ['Power BI', 'SQL', 'DAX', 'Product Strategy', 'Data Visualization', 'A/B Testing', 'User Research'],
+    'Tools & Cloud': ['Docker', 'Git/GitHub', 'AWS', 'Linux', 'Postman', 'Jupyter', 'CI/CD', 'Supabase']
+  };
 
   return (
-    <div style={customStyles.gradientBg}>
-      {/* Hero Section */}
-      <section id="home" className="d-flex align-items-center justify-content-center position-relative overflow-hidden" style={{minHeight: '100vh'}}>
-        {/* Floating Elements */}
-        <div style={{...customStyles.floatingElement, top: '120px', left: '40px', width: '80px', height: '80px', background: 'rgba(59, 130, 246, 0.2)'}}></div>
-        <div style={{...customStyles.floatingElement, bottom: '80px', right: '40px', width: '128px', height: '128px', background: 'rgba(124, 58, 237, 0.2)', animationDelay: '1s'}}></div>
-        <div style={{...customStyles.floatingElement, top: '50%', left: '80px', width: '64px', height: '64px', background: 'rgba(34, 211, 238, 0.2)', animationDelay: '0.5s'}}></div>
-
-        <div className="container text-center" style={customStyles.parallax}>
-          <div className="row justify-content-center">
-            <div className="col-lg-10">
-              <div className="mb-3">
-                <div className="mx-auto mb-4 d-flex align-items-center justify-content-center" 
-                     style={{width: '192px', height: '192px', background: 'linear-gradient(135deg, #3b82f6, #7c3aed)', borderRadius: '50%', padding: '4px'}}>
-                  <img 
-                    src={manish}
-                    alt="Manish Kumar - Industrial Leader"
-                    className="w-100 h-100 rounded-circle"
-                    style={{objectFit: 'cover'}}
-                  />
-                </div>
-              </div>
-              
-              <h1 className="display-1 fw-bold mb-4" style={{...customStyles.heroGradientText, fontSize: 'clamp(3rem, 8vw, 6rem)'}}>
-                Manish Kumar
-              </h1>
-              
-              <p className="h3 mb-3 fw-light" style={{color: '#93c5fd'}}>
-                Cross-Functional Industrial Leader
-              </p>
-              
-              <p className="lead mb-5 text-light" style={{maxWidth: '800px', margin: '0 auto 3rem auto'}}>
-                30+ years of excellence spanning services, fertilizers, oil & gas, and power generation industries
-              </p>
-
-              <div className="d-flex flex-wrap justify-content-center gap-3 mb-5">
-                <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-                  <Factory size={20} className="me-2" style={{color: '#60a5fa'}} />
-                  <span>Power Generation</span>
-                </div>
-                <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-                  <Zap size={20} className="me-2" style={{color: '#fbbf24'}} />
-                  <span>2x660MW Operations</span>
-                </div>
-                <div className="d-flex align-items-center rounded-pill px-4 py-3" style={{background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)'}}>
-                  <Award size={20} className="me-2" style={{color: '#34d399'}} />
-                  <span>Adani Power Ltd</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => scrollToSection('about')}
-                className="btn btn-lg rounded-pill fw-semibold px-5 py-3"
+    <div style={{ 
+      fontFamily: 'Inter, sans-serif',
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      minHeight: '100vh'
+    }}>
+      {/* Navigation */}
+      <nav style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        background: 'rgba(255,255,255,0.98)',
+        backdropFilter: 'blur(12px)',
+        borderBottom: '1px solid rgba(0,0,0,0.08)',
+        zIndex: 1000,
+        padding: '1rem 0',
+        boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
+      }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1a1a1a', letterSpacing: '-0.02em' }}>
+            Kartavya Srivastava
+          </div>
+          <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
+            {['About', 'Experience', 'Projects', 'Skills', 'Contact'].map(item => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
                 style={{
-                  background: 'linear-gradient(to right, #2563eb, #7c3aed)',
-                  border: 'none',
-                  color: 'white',
+                  textDecoration: 'none',
+                  color: activeSection === item.toLowerCase() ? '#667eea' : '#4a5568',
+                  fontWeight: activeSection === item.toLowerCase() ? 700 : 500,
+                  fontSize: '0.95rem',
+                  transition: 'all 0.3s ease',
+                  position: 'relative',
+                  padding: '0.5rem 0'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#667eea'}
+                onMouseLeave={(e) => {
+                  if (activeSection !== item.toLowerCase()) {
+                    e.currentTarget.style.color = '#4a5568';
+                  }
+                }}
+              >
+                {item}
+                {activeSection === item.toLowerCase() && (
+                  <div style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: '3px',
+                    background: 'linear-gradient(90deg, #667eea, #764ba2)',
+                    borderRadius: '3px'
+                  }} />
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="about" style={{
+        padding: '9rem 2rem 5rem',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        color: 'white',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
+          opacity: 0.4
+        }} />
+        
+        <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+          <div style={{ maxWidth: '850px' }}>
+            <div style={{ 
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              background: 'rgba(255,255,255,0.25)',
+              padding: '0.625rem 1.25rem',
+              borderRadius: '50px',
+              fontSize: '0.95rem',
+              fontWeight: 600,
+              marginBottom: '2rem',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.3)'
+            }}>
+              <Code size={18} />
+              Backend Engineer • Machine Learning • Product Strategy
+            </div>
+            
+            <h1 style={{
+              fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+              fontWeight: 800,
+              marginBottom: '1.75rem',
+              lineHeight: 1.15,
+              fontFamily: 'Playfair Display, serif',
+              letterSpacing: '-0.02em'
+            }}>
+              Building Scalable Systems<br />That Drive Real Impact
+            </h1>
+            
+            <p style={{
+              fontSize: '1.3rem',
+              lineHeight: 1.75,
+              opacity: 0.97,
+              marginBottom: '2.5rem',
+              maxWidth: '750px',
+              fontWeight: 400
+            }}>
+              Backend engineer and applied ML specialist with production experience at <strong>Amazon</strong> and <strong>Kidjig</strong>. 
+              Currently enhancing product strategy skills at <strong>IIT Madras</strong>. Passionate about building systems 
+              that solve real problems at scale.
+            </p>
+
+            <div style={{ display: 'flex', gap: '1rem', marginBottom: '4rem', flexWrap: 'wrap' }}>
+              <a href="#contact" style={{
+                background: 'white',
+                color: '#667eea',
+                padding: '1rem 2.5rem',
+                borderRadius: '10px',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '1.05rem',
+                transition: 'all 0.3s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.2)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.3)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)';
+              }}>
+                <Mail size={20} /> Get in Touch
+              </a>
+              <a href="https://github.com/Kar7avya" target="_blank" rel="noreferrer" style={{
+                background: 'rgba(255,255,255,0.15)',
+                color: 'white',
+                padding: '1rem 2.5rem',
+                borderRadius: '10px',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '1.05rem',
+                border: '2px solid rgba(255,255,255,0.35)',
+                backdropFilter: 'blur(10px)',
+                transition: 'all 0.3s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}>
+                <Github size={20} /> View GitHub
+              </a>
+            </div>
+
+            {/* Achievement Cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+              {achievements.map((item, i) => (
+                <div key={i} style={{
+                  background: 'rgba(255,255,255,0.18)',
+                  backdropFilter: 'blur(12px)',
+                  padding: '1.75rem',
+                  borderRadius: '14px',
+                  border: '1px solid rgba(255,255,255,0.25)',
+                  transition: 'all 0.3s ease',
+                  cursor: 'default'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.18)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
+                  <div style={{ marginBottom: '1rem' }}>
+                    {item.icon}
+                  </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.375rem', letterSpacing: '-0.01em' }}>
+                    {item.metric}
+                  </div>
+                  <div style={{ fontSize: '0.95rem', opacity: 0.95, fontWeight: 500 }}>
+                    {item.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <div style={{ background: '#f8f9fa' }}>
+        {/* Experience */}
+        <section id="experience" style={{ padding: '6rem 2rem', background: 'white' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ marginBottom: '4rem' }}>
+              <h2 style={{
+                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
+                fontWeight: 800,
+                marginBottom: '1rem',
+                color: '#1a1a1a',
+                fontFamily: 'Playfair Display, serif',
+                letterSpacing: '-0.02em'
+              }}>
+                Professional Experience
+              </h2>
+              <p style={{ fontSize: '1.15rem', color: '#6b7280', maxWidth: '700px' }}>
+                Delivering measurable impact through backend engineering, ML systems, and product development
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+              {experiences.map((exp, i) => (
+                <div key={i} style={{
+                  background: 'white',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '16px',
+                  padding: '2.5rem',
+                  transition: 'all 0.3s ease',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(102, 126, 234, 0.15)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.borderColor = '#667eea';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.04)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.borderColor = '#e5e7eb';
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+                    <div style={{ flex: 1 }}>
+                      <h3 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#1a1a1a', marginBottom: '0.625rem', letterSpacing: '-0.01em' }}>
+                        {exp.role}
+                      </h3>
+                      <div style={{ fontSize: '1.15rem', color: '#667eea', fontWeight: 700, marginBottom: '0.5rem' }}>
+                        {exp.company}
+                      </div>
+                      <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#6b7280', fontSize: '0.95rem' }}>
+                          <Calendar size={16} />
+                          {exp.period}
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#6b7280', fontSize: '0.95rem' }}>
+                          <MapPin size={16} />
+                          {exp.location}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul style={{ marginLeft: '1.5rem', marginBottom: '1.5rem', color: '#374151', lineHeight: 1.8, fontSize: '1.0625rem' }}>
+                    {exp.highlights.map((highlight, idx) => (
+                      <li key={idx} style={{ marginBottom: '0.75rem', paddingLeft: '0.25rem' }}>{highlight}</li>
+                    ))}
+                  </ul>
+
+                  <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
+                    {exp.tags.map((tag, idx) => (
+                      <span key={idx} style={{
+                        background: '#f3f4f6',
+                        color: '#4b5563',
+                        padding: '0.5rem 1rem',
+                        borderRadius: '8px',
+                        fontSize: '0.875rem',
+                        fontWeight: 600,
+                        border: '1px solid #e5e7eb'
+                      }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" style={{ padding: '6rem 2rem', background: '#f8f9fa' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ marginBottom: '4rem' }}>
+              <h2 style={{
+                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
+                fontWeight: 800,
+                marginBottom: '1rem',
+                color: '#1a1a1a',
+                fontFamily: 'Playfair Display, serif',
+                letterSpacing: '-0.02em'
+              }}>
+                Featured Projects
+              </h2>
+              <p style={{ fontSize: '1.15rem', color: '#6b7280', maxWidth: '750px' }}>
+                Building solutions that demonstrate technical expertise and deliver measurable business value
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2rem' }}>
+              {projects.map((project, i) => (
+                <div key={i} style={{
+                  background: 'white',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '16px',
+                  padding: '2.25rem',
+                  transition: 'all 0.3s ease',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  position: 'relative',
+                  overflow: 'hidden'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-6px)';
+                  e.currentTarget.style.boxShadow = '0 16px 40px rgba(102, 126, 234, 0.2)';
+                  e.currentTarget.style.borderColor = '#667eea';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.04)';
+                  e.currentTarget.style.borderColor = '#e5e7eb';
+                }}>
+                  <div style={{
+                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    color: 'white',
+                    padding: '0.5rem 1rem',
+                    borderRadius: '8px',
+                    fontSize: '0.8125rem',
+                    fontWeight: 700,
+                    marginBottom: '1.5rem',
+                    display: 'inline-block',
+                    alignSelf: 'flex-start',
+                    letterSpacing: '0.025em',
+                    textTransform: 'uppercase'
+                  }}>
+                    {project.impact}
+                  </div>
+
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1a1a1a', marginBottom: '0.625rem', letterSpacing: '-0.01em' }}>
+                    {project.title}
+                  </h3>
+                  <div style={{ fontSize: '1rem', color: '#667eea', fontWeight: 700, marginBottom: '1.25rem' }}>
+                    {project.subtitle}
+                  </div>
+                  
+                  <p style={{ color: '#4b5563', lineHeight: 1.75, marginBottom: '1.75rem', flex: 1, fontSize: '1.0625rem' }}>
+                    {project.description}
+                  </p>
+
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    {project.tech.map((tech, idx) => (
+                      <span key={idx} style={{
+                        background: '#f3f4f6',
+                        color: '#6b7280',
+                        padding: '0.375rem 0.875rem',
+                        borderRadius: '6px',
+                        fontSize: '0.8125rem',
+                        fontWeight: 600,
+                        border: '1px solid #e5e7eb'
+                      }}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section id="skills" style={{ padding: '6rem 2rem', background: 'white' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ marginBottom: '4rem' }}>
+              <h2 style={{
+                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
+                fontWeight: 800,
+                marginBottom: '1rem',
+                color: '#1a1a1a',
+                fontFamily: 'Playfair Display, serif',
+                letterSpacing: '-0.02em'
+              }}>
+                Technical Expertise
+              </h2>
+              <p style={{ fontSize: '1.15rem', color: '#6b7280', maxWidth: '700px' }}>
+                Comprehensive skill set spanning backend development, machine learning, and product analytics
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '4rem' }}>
+              {Object.entries(skills).map(([category, items], i) => (
+                <div key={i} style={{
+                  background: '#f9fafb',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '16px',
+                  padding: '2.25rem',
                   transition: 'all 0.3s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.target.style.transform = 'scale(1.05)';
-                  e.target.style.background = 'linear-gradient(to right, #1d4ed8, #6d28d9)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)';
                 }}
                 onMouseLeave={(e) => {
-                  e.target.style.transform = 'scale(1)';
-                  e.target.style.background = 'linear-gradient(to right, #2563eb, #7c3aed)';
-                }}
-              >
-                Explore My Journey
-                <ChevronDown size={20} className="ms-2" />
-              </button>
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}>
+                  <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1a1a1a', marginBottom: '1.5rem', letterSpacing: '-0.01em' }}>
+                    {category}
+                  </h3>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.625rem' }}>
+                    {items.map((skill, idx) => (
+                      <span key={idx} style={{
+                        background: 'white',
+                        color: '#374151',
+                        padding: '0.625rem 1.125rem',
+                        borderRadius: '8px',
+                        fontSize: '0.9375rem',
+                        fontWeight: 600,
+                        border: '1px solid #e5e7eb',
+                        transition: 'all 0.2s ease',
+                        cursor: 'default'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.background = '#667eea';
+                        e.currentTarget.style.color = 'white';
+                        e.currentTarget.style.borderColor = '#667eea';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.background = 'white';
+                        e.currentTarget.style.color = '#374151';
+                        e.currentTarget.style.borderColor = '#e5e7eb';
+                      }}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* About Section */}
-      <section id="about" className="py-5">
-        <div className="container">
-          <div className="text-center mb-5">
-            <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-              About Me
-            </h2>
-            <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-          </div>
-          
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6">
-              <div className="space-y-4">
-                <p className="lead text-light">
-                  As a seasoned industrial leader with over three decades of experience, I have dedicated my career to driving operational excellence across diverse sectors including services, fertilizers, oil & gas, and power generation.
-                </p>
-                <p className="lead text-light">
-                  Currently, I oversee the operations and maintenance of a state-of-the-art 2x660MW supercritical thermal power plant at Adani Power Ltd, where I lead cross-functional teams to ensure optimal performance, safety, and efficiency.
-                </p>
-                
-                <div className="row g-3 mt-4">
-                  <div className="col-sm-4">
-                    <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'}}>
-                      <Calendar size={32} className="mb-2" style={{color: '#60a5fa'}} />
-                      <div className="h2 fw-bold text-white">30+</div>
-                      <small className="text-muted">Years Experience</small>
-                    </div>
+            {/* Education */}
+            <div style={{ 
+              padding: '3rem', 
+              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+              borderRadius: '16px', 
+              color: 'white',
+              boxShadow: '0 20px 60px rgba(102, 126, 234, 0.3)'
+            }}>
+              <h3 style={{ 
+                fontSize: '2rem', 
+                fontWeight: 800, 
+                marginBottom: '2.5rem', 
+                fontFamily: 'Playfair Display, serif',
+                letterSpacing: '-0.02em'
+              }}>
+                Education & Certifications
+              </h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2.5rem' }}>
+                <div style={{
+                  background: 'rgba(255,255,255,0.15)',
+                  backdropFilter: 'blur(10px)',
+                  padding: '2rem',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
+                  <div style={{ marginBottom: '1rem' }}>
+                    <GraduationCap size={32} />
                   </div>
-                  <div className="col-sm-4">
-                    <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'}}>
-                      <Zap size={32} className="mb-2" style={{color: '#34d399'}} />
-                      <div className="h2 fw-bold text-white">1320</div>
-                      <small className="text-muted">MW Capacity</small>
-                    </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.625rem', letterSpacing: '-0.01em' }}>
+                    B.Tech Information Technology
                   </div>
-                  <div className="col-sm-4">
-                    <div className="text-center p-4 rounded" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'}}>
-                      <Users size={32} className="mb-2" style={{color: '#a855f7'}} />
-                      <div className="h2 fw-bold text-white">4</div>
-                      <small className="text-muted">Industries</small>
-                    </div>
+                  <div style={{ fontSize: '1.05rem', opacity: 0.95, marginBottom: '0.5rem', fontWeight: 600 }}>
+                    Vellore Institute of Technology (VIT)
+                  </div>
+                  <div style={{ fontSize: '0.9375rem', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Calendar size={14} />
+                    2022 - 2026 • CGPA: 7.7/10
+                  </div>
+                </div>
+                <div style={{
+                  background: 'rgba(255,255,255,0.15)',
+                  backdropFilter: 'blur(10px)',
+                  padding: '2rem',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
+                  <div style={{ marginBottom: '1rem' }}>
+                    <Brain size={32} />
+                  </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.625rem', letterSpacing: '-0.01em' }}>
+                    Product Management Training
+                  </div>
+                  <div style={{ fontSize: '1.05rem', opacity: 0.95, marginBottom: '0.5rem', fontWeight: 600 }}>
+                    IIT Madras
+                  </div>
+                  <div style={{ fontSize: '0.9375rem', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Calendar size={14} />
+                    Feb 2025 - Present
+                  </div>
+                </div>
+                <div style={{
+                  background: 'rgba(255,255,255,0.15)',
+                  backdropFilter: 'blur(10px)',
+                  padding: '2rem',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}>
+                  <div style={{ marginBottom: '1rem' }}>
+                    <Award size={32} />
+                  </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.625rem', letterSpacing: '-0.01em' }}>
+                    High School Education
+                  </div>
+                  <div style={{ fontSize: '1.05rem', opacity: 0.95, marginBottom: '0.5rem', fontWeight: 600 }}>
+                    Delhi Public School
+                  </div>
+                  <div style={{ fontSize: '0.9375rem', opacity: 0.9 }}>
+                    91.4% • Academic Excellence
                   </div>
                 </div>
               </div>
             </div>
-            
-            <div className="col-lg-6">
-              <div className="p-5 rounded-4" style={customStyles.glassCard}>
-                <h3 className="h2 fw-bold mb-4 text-white">Core Competencies</h3>
-                <div className="d-flex flex-column gap-3">
-                  {[
-                    'Cross-functional Leadership',
-                    'Operations Management',
-                    'Plant Maintenance',
-                    'Safety & Compliance',
-                    'Team Development',
-                    'Strategic Planning'
-                  ].map((skill, index) => (
-                    <div key={skill} className="d-flex align-items-center">
-                      <div className="rounded-circle me-3" style={{width: '8px', height: '8px', background: 'linear-gradient(to right, #60a5fa, #67e8f9)'}}></div>
-                      <span className="text-light">{skill}</span>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" style={{ padding: '6rem 2rem', background: '#f8f9fa' }}>
+          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+              <h2 style={{
+                fontSize: 'clamp(2rem, 4vw, 2.75rem)',
+                fontWeight: 800,
+                marginBottom: '1rem',
+                color: '#1a1a1a',
+                fontFamily: 'Playfair Display, serif',
+                letterSpacing: '-0.02em'
+              }}>
+                Let's Connect
+              </h2>
+              <p style={{ fontSize: '1.2rem', color: '#6b7280', lineHeight: 1.7 }}>
+                Open to internships, collaborations, and full-time opportunities in backend engineering, ML, and product roles
+              </p>
+            </div>
+
+            <div style={{
+              background: 'white',
+              border: '1px solid #e5e7eb',
+              borderRadius: '16px',
+              padding: '3rem',
+              boxShadow: '0 8px 32px rgba(0,0,0,0.08)'
+            }}>
+              <form onSubmit={handleSubmit}>
+                <div style={{ marginBottom: '1.75rem' }}>
+                  <label style={{ 
+                    display: 'block', 
+                    marginBottom: '0.625rem', 
+                    fontWeight: 700, 
+                    color: '#1f2937',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.01em'
+                  }}>
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    required
+                    placeholder="Your full name"
+                    style={{
+                      width: '100%',
+                      padding: '1rem 1.25rem',
+                      borderRadius: '10px',
+                      border: '1px solid #d1d5db',
+                      fontSize: '1rem',
+                      fontFamily: 'Inter, sans-serif',
+                      transition: 'all 0.3s ease',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = '#667eea';
+                      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = '#d1d5db';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: '1.75rem' }}>
+                  <label style={{ 
+                    display: 'block', 
+                    marginBottom: '0.625rem', 
+                    fontWeight: 700, 
+                    color: '#1f2937',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.01em'
+                  }}>
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                    placeholder="your.email@example.com"
+                    style={{
+                      width: '100%',
+                      padding: '1rem 1.25rem',
+                      borderRadius: '10px',
+                      border: '1px solid #d1d5db',
+                      fontSize: '1rem',
+                      fontFamily: 'Inter, sans-serif',
+                      transition: 'all 0.3s ease',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = '#667eea';
+                      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = '#d1d5db';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
+
+                <div style={{ marginBottom: '2rem' }}>
+                  <label style={{ 
+                    display: 'block', 
+                    marginBottom: '0.625rem', 
+                    fontWeight: 700, 
+                    color: '#1f2937',
+                    fontSize: '0.95rem',
+                    letterSpacing: '0.01em'
+                  }}>
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    required
+                    rows={6}
+                    placeholder="Tell me about your project or opportunity..."
+                    style={{
+                      width: '100%',
+                      padding: '1rem 1.25rem',
+                      borderRadius: '10px',
+                      border: '1px solid #d1d5db',
+                      fontSize: '1rem',
+                      fontFamily: 'Inter, sans-serif',
+                      resize: 'vertical',
+                      transition: 'all 0.3s ease',
+                      boxSizing: 'border-box'
+                    }}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = '#667eea';
+                      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.borderColor = '#d1d5db';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={formStatus === 'sending'}
+                  style={{
+                    width: '100%',
+                    background: formStatus === 'success' ? '#10b981' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    color: 'white',
+                    padding: '1.125rem',
+                    borderRadius: '10px',
+                    border: 'none',
+                    fontSize: '1.125rem',
+                    fontWeight: 700,
+                    cursor: formStatus === 'sending' ? 'not-allowed' : 'pointer',
+                    opacity: formStatus === 'sending' ? 0.7 : 1,
+                    transition: 'all 0.3s ease',
+                    boxShadow: '0 8px 24px rgba(102, 126, 234, 0.3)'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (formStatus !== 'sending') {
+                      e.currentTarget.style.transform = 'translateY(-2px)';
+                      e.currentTarget.style.boxShadow = '0 12px 32px rgba(102, 126, 234, 0.4)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 8px 24px rgba(102, 126, 234, 0.3)';
+                  }}
+                >
+                  {formStatus === 'sending' ? 'Sending...' : formStatus === 'success' ? '✓ Message Sent!' : 'Send Message'}
+                </button>
+
+                {formStatus === 'error' && (
+                  <div style={{ 
+                    marginTop: '1rem', 
+                    padding: '1rem', 
+                    background: '#fee2e2', 
+                    color: '#991b1b',
+                    borderRadius: '8px',
+                    textAlign: 'center',
+                    fontWeight: 600
+                  }}>
+                    Failed to send message. Please try again or contact me directly.
+                  </div>
+                )}
+              </form>
+
+              <div style={{ marginTop: '3rem', paddingTop: '2.5rem', borderTop: '1px solid #e5e7eb' }}>
+                <div style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
+                  gap: '2rem',
+                  marginBottom: '2rem'
+                }}>
+                  <a href="mailto:kartavya11122003@gmail.com" style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                    color: '#1f2937',
+                    textDecoration: 'none',
+                    padding: '1rem',
+                    background: '#f9fafb',
+                    borderRadius: '10px',
+                    transition: 'all 0.3s ease',
+                    fontWeight: 600
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = '#667eea';
+                    e.currentTarget.style.color = 'white';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = '#f9fafb';
+                    e.currentTarget.style.color = '#1f2937';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}>
+                    <Mail size={22} />
+                    <div>
+                      <div style={{ fontSize: '0.8125rem', opacity: 0.7, marginBottom: '0.125rem' }}>Email</div>
+                      <div style={{ fontSize: '0.9375rem' }}>kartavya11122003@gmail.com</div>
                     </div>
+                  </a>
+                  <a href="tel:+917869953565" style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                    color: '#1f2937',
+                    textDecoration: 'none',
+                    padding: '1rem',
+                    background: '#f9fafb',
+                    borderRadius: '10px',
+                    transition: 'all 0.3s ease',
+                    fontWeight: 600
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = '#667eea';
+                    e.currentTarget.style.color = 'white';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = '#f9fafb';
+                    e.currentTarget.style.color = '#1f2937';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}>
+                    <Phone size={22} />
+                    <div>
+                      <div style={{ fontSize: '0.8125rem', opacity: 0.7, marginBottom: '0.125rem' }}>Phone</div>
+                      <div style={{ fontSize: '0.9375rem' }}>+91 78699 53565</div>
+                    </div>
+                  </a>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                    color: '#1f2937',
+                    padding: '1rem',
+                    background: '#f9fafb',
+                    borderRadius: '10px',
+                    fontWeight: 600
+                  }}>
+                    <MapPin size={22} />
+                    <div>
+                      <div style={{ fontSize: '0.8125rem', opacity: 0.7, marginBottom: '0.125rem' }}>Location</div>
+                      <div style={{ fontSize: '0.9375rem' }}>Lucknow, India</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ 
+                  display: 'flex', 
+                  justifyContent: 'center', 
+                  gap: '1.25rem',
+                  paddingTop: '2rem',
+                  borderTop: '1px solid #e5e7eb'
+                }}>
+                  {[
+                    { href: 'https://github.com/Kar7avya', icon: <Github size={24} />, label: 'GitHub' },
+                    { href: 'https://linkedin.com/in/kartavya-srivastava', icon: <Linkedin size={24} />, label: 'LinkedIn' }
+                  ].map((social, idx) => (
+                    <a 
+                      key={idx}
+                      href={social.href} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      style={{
+                        width: '56px',
+                        height: '56px',
+                        borderRadius: '50%',
+                        background: '#f9fafb',
+                        border: '2px solid #e5e7eb',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#4b5563',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.background = '#667eea';
+                        e.currentTarget.style.borderColor = '#667eea';
+                        e.currentTarget.style.color = 'white';
+                        e.currentTarget.style.transform = 'translateY(-4px)';
+                        e.currentTarget.style.boxShadow = '0 8px 20px rgba(102, 126, 234, 0.4)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.background = '#f9fafb';
+                        e.currentTarget.style.borderColor = '#e5e7eb';
+                        e.currentTarget.style.color = '#4b5563';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = 'none';
+                      }}
+                    >
+                      {social.icon}
+                    </a>
                   ))}
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* Experience Section */}
-      <section id="experience" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-        <div className="container">
-          <div className="text-center mb-5">
-            <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-              Professional Journey
-            </h2>
-            <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-          </div>
-
-          <div className="position-relative">
-            <div className="position-absolute start-0 top-0 bottom-0 ms-4" style={{width: '2px', background: 'linear-gradient(to bottom, #3b82f6, #7c3aed)'}}></div>
-            
-            <div className="d-flex flex-column gap-5">
-              <div className="position-relative ps-5 ms-4">
-                <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-                     style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)', borderColor: '#1e293b !important'}}></div>
-                <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-                     onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-                     onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-                  <h3 className="h2 fw-bold text-white mb-2">Operations & Maintenance Leader</h3>
-                  <p className="fw-semibold mb-3" style={{color: '#60a5fa'}}>Adani Power Ltd • Present</p>
-                  <p className="text-light mb-3">
-                    Currently overseeing operations and maintenance of 2x660MW supercritical thermal power plant, 
-                    ensuring optimal performance, safety standards, and operational efficiency.
-                  </p>
-                  <div className="d-flex flex-wrap gap-2">
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(37, 99, 235, 0.2)', color: '#93c5fd'}}>Power Generation</span>
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(34, 197, 94, 0.2)', color: '#86efac'}}>Operations</span>
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(124, 58, 237, 0.2)', color: '#c4b5fd'}}>Maintenance</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="position-relative ps-5 ms-4">
-                <div className="position-absolute start-0 top-0 rounded-circle border border-4 ms-n2" 
-                     style={{width: '16px', height: '16px', background: 'linear-gradient(to right, #34d399, #3b82f6)', borderColor: '#1e293b !important'}}></div>
-                <div className="p-4 rounded-4" style={{...customStyles.glassCard, transition: 'all 0.3s ease'}}
-                     onMouseEnter={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)'}
-                     onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}>
-                  <h3 className="h2 fw-bold text-white mb-2">Industrial Leadership Roles</h3>
-                  <p className="fw-semibold mb-3" style={{color: '#34d399'}}>Various Organizations • 30+ Years</p>
-                  <p className="text-light mb-3">
-                    Extensive cross-functional leadership experience across services, fertilizers, oil & gas industries, 
-                    driving operational excellence and team development.
-                  </p>
-                  <div className="d-flex flex-wrap gap-2">
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 88, 12, 0.2)', color: '#fed7aa'}}>Oil & Gas</span>
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(234, 179, 8, 0.2)', color: '#fef08a'}}>Fertilizers</span>
-                    <span className="badge rounded-pill px-3 py-2" style={{background: 'rgba(8, 145, 178, 0.2)', color: '#a5f3fc'}}>Services</span>
-                  </div>
-                </div>
-              </div>
+      {/* Footer */}
+      <footer style={{ 
+        padding: '3rem 2rem', 
+        background: '#1a1a1a',
+        color: 'white',
+        textAlign: 'center'
+      }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ marginBottom: '1.5rem' }}>
+            <div style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem', letterSpacing: '-0.01em' }}>
+              Kartavya Srivastava
             </div>
+            <p style={{ color: '#9ca3af', fontSize: '1rem' }}>
+              Backend Engineer • ML Specialist • Product Strategist
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section id="skills" className="py-5">
-        <div className="container">
-          <div className="text-center mb-5">
-            <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-              Expertise & Skills
-            </h2>
-            <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-          </div>
-
-          <div className="row g-4">
-            {[
-              {
-                icon: <Factory size={48} style={{color: '#60a5fa'}} />,
-                title: 'Plant Operations',
-                description: 'Expert in managing large-scale industrial operations with focus on efficiency and safety.',
-                skill: 'Power Generation',
-                level: '90%',
-                gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))'
-              },
-              {
-                icon: <Users size={48} style={{color: '#34d399'}} />,
-                title: 'Team Leadership',
-                description: 'Proven ability to lead and develop cross-functional teams across multiple industries.',
-                skill: 'Leadership',
-                level: '100%',
-                gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))'
-              },
-              {
-                icon: <Wrench size={48} style={{color: '#a855f7'}} />,
-                title: 'Maintenance Management',
-                description: 'Strategic maintenance planning and execution for optimal plant performance.',
-                skill: 'Maintenance',
-                level: '85%',
-                gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))'
-              }
-            ].map((item, index) => (
-              <div key={index} className="col-lg-4 col-md-6">
-                <div className="p-4 rounded-4 h-100" 
-                     style={{...customStyles.glassCard, background: item.gradient, transition: 'transform 0.3s ease'}}
-                     onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
-                     onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}>
-                  <div className="mb-3">{item.icon}</div>
-                  <h3 className="h4 fw-bold text-white mb-3">{item.title}</h3>
-                  <p className="text-light mb-4">{item.description}</p>
-                  <div>
-                    <div className="d-flex justify-content-between small mb-2">
-                      <span>{item.skill}</span>
-                      <span>Expert</span>
-                    </div>
-                    <div className="progress" style={{height: '8px', background: '#374151'}}>
-                      <div className="progress-bar rounded-pill" 
-                           style={{width: item.level, background: 'linear-gradient(to right, #3b82f6, #67e8f9)'}}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          
+          <div style={{ 
+            display: 'flex', 
+            justifyContent: 'center', 
+            gap: '2rem',
+            marginBottom: '2rem',
+            flexWrap: 'wrap',
+            fontSize: '0.9375rem'
+          }}>
+            {['About', 'Experience', 'Projects', 'Skills', 'Contact'].map(item => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                style={{
+                  color: '#9ca3af',
+                  textDecoration: 'none',
+                  fontWeight: 500,
+                  transition: 'color 0.3s ease'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#667eea'}
+                onMouseLeave={(e) => e.currentTarget.style.color = '#9ca3af'}
+              >
+                {item}
+              </a>
             ))}
           </div>
 
-          <div className="row g-4 mt-4">
-            <div className="col-lg-6">
-              <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(220, 38, 38, 0.1))'}}>
-                <h3 className="h4 fw-bold text-white mb-4">Industries</h3>
-                <div className="row g-3">
-                  {[
-                    { icon: <Globe size={32} style={{color: '#fb923c'}} />, label: 'Services' },
-                    { icon: <Factory size={32} style={{color: '#fbbf24'}} />, label: 'Fertilizers' },
-                    { icon: <Zap size={32} style={{color: '#60a5fa'}} />, label: 'Oil & Gas' },
-                    { icon: <BarChart3 size={32} style={{color: '#34d399'}} />, label: 'Power' }
-                  ].map((industry, index) => (
-                    <div key={index} className="col-6">
-                      <div className="text-center p-3 rounded" style={{background: 'rgba(255, 255, 255, 0.05)'}}>
-                        <div className="mb-2">{industry.icon}</div>
-                        <small className="text-light">{industry.label}</small>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="col-lg-6">
-              <div className="p-4 rounded-4" style={{...customStyles.glassCard, background: 'linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(59, 130, 246, 0.1))'}}>
-                <h3 className="h4 fw-bold text-white mb-4">Key Achievements</h3>
-                <div className="d-flex flex-column gap-3">
-                  {[
-                    'Leading operations of 1320MW power generation facility',
-                    '30+ years of cross-industry leadership excellence',
-                    'Expertise in supercritical thermal power technology'
-                  ].map((achievement, index) => (
-                    <div key={index} className="d-flex align-items-start">
-                      <Award size={20} className="me-3 mt-1 flex-shrink-0" style={{color: '#67e8f9'}} />
-                      <small className="text-light">{achievement}</small>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <div style={{ 
+            paddingTop: '2rem', 
+            borderTop: '1px solid #374151',
+            color: '#6b7280',
+            fontSize: '0.9rem'
+          }}>
+            <p style={{ margin: 0 }}>
+              © {new Date().getFullYear()} Kartavya Srivastava. All rights reserved.
+            </p>
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.8125rem' }}>
+              Built with React • Designed for Impact
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-5" style={{background: 'rgba(0, 0, 0, 0.2)'}}>
-        <div className="container">
-          <div className="text-center mb-5">
-            <h2 className="display-3 fw-bold mb-4" style={customStyles.gradientText}>
-              Let's Connect
-            </h2>
-            <div className="mx-auto rounded-pill" style={{width: '96px', height: '4px', background: 'linear-gradient(to right, #3b82f6, #7c3aed)'}}></div>
-          </div>
-          
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <p className="lead text-center text-light mb-5">
-                Ready to discuss industrial excellence, operational strategies, or leadership opportunities? 
-                I'd love to connect and explore how we can work together.
-              </p>
-
-              <div className="row g-4 mb-5 text-white">
-                {[
-                  { 
-                    icon: <Mail size={32} style={{ color: '#60a5fa' }} />, 
-                    title: 'Email', 
-                    description: 'srivastavamanishk@rediffmail.com', 
-                    gradient: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(124, 58, 237, 0.2))' 
-                  },
-                  { 
-                    icon: <Phone size={32} style={{ color: '#34d399' }} />, 
-                    title: 'Phone', 
-                    description: '+91 7747013565', 
-                    gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.2))' 
-                  },
-                  { 
-                    icon: <MapPin size={32} style={{ color: '#a855f7' }} />, 
-                    title: 'Location', 
-                    description: 'Open to opportunities', 
-                    gradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2))' 
-                  }
-                ].map((contact, index) => (
-                  <div key={index} className="col-lg-4 col-md-6">
-                    <div
-                      className="text-center p-4 rounded-4"
-                      style={{
-                        ...customStyles.glassCard,
-                        background: contact.gradient,
-                        transition: 'all 0.3s ease',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)')}
-                    >
-                      <div className="mb-3">{contact.icon}</div>
-                      <h3 className="h5 fw-semibold text-white mb-2">{contact.title}</h3>
-                      <small className="text-white">{contact.description}</small>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="text-center">
-                <div className="d-flex justify-content-center gap-3">
-                  <a 
-                    href="https://www.linkedin.com/in/manish-kumar-ba6bb08" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <button 
-                      className="btn btn-lg rounded-circle p-3" 
-                      style={{
-                        background: 'linear-gradient(to right, #2563eb, #7c3aed)', 
-                        border: 'none', 
-                        color: 'white',
-                        width: '64px', 
-                        height: '64px',
-                        transition: 'transform 0.2s ease'
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                    >
-                      <Linkedin size={24} />
-                    </button>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Contact Form Section */}
-        <div className="container mt-5">
-            <div className="row justify-content-center">
-                <div className="col-lg-8">
-                    <div className="p-5 rounded-4" style={customStyles.glassCard}>
-                        <h3 className="h2 fw-bold mb-4 text-white text-center">Send Me a Message</h3>
-                        <form onSubmit={onSubmit}>
-                            <div className="mb-3">
-                                <label htmlFor="name" className="form-label text-light">Full Name</label>
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    id="name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleInputChange}
-                                    required
-                                />
-                            </div>
-                            <div className="mb-3">
-                                <label htmlFor="email" className="form-label text-light">Email Address</label>
-                                <input
-                                    type="email"
-                                    className="form-control"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleInputChange}
-                                    required
-                                />
-                            </div>
-                            <div className="mb-4">
-                                <label htmlFor="message" className="form-label text-light">Your Message</label>
-                                <textarea
-                                    className="form-control"
-                                    id="message"
-                                    name="message"
-                                    rows="5"
-                                    value={formData.message}
-                                    onChange={handleInputChange}
-                                    required
-                                ></textarea>
-                            </div>
-                            <div className="text-center">
-                                <button 
-                                    type="submit" 
-                                    className="btn btn-primary rounded-pill px-5 py-3"
-                                    disabled={isLoading}
-                                >
-                                    {isLoading ? (
-                                        <>
-                                            <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                                            Sending...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Mail size={24} className="me-2" />
-                                            Send Message
-                                        </>
-                                    )}
-                                </button>
-                            </div>
-                            {result && (
-                                <div className={`alert ${result.includes('Successfully') ? 'alert-success' : 'alert-danger'} mt-3 text-center`}>
-                                    {result}
-                                </div>
-                            )}
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-4 border-top" style={{borderColor: 'rgba(255, 255, 255, 0.1) !important'}}>
-        <div className="container text-center">
-          <p className="text-grey mb-2">
-            © 2024 Manish Kumar. Cross-functional leader dedicated to industrial excellence.
-          </p>
-          <p className="small text-grey">
-            Currently overseeing 2x660MW supercritical thermal power plant operations at Adani Power Ltd.
-          </p>
         </div>
       </footer>
     </div>
   );
 };
 
-export default Portfolio;
+export default ExecutivePortfolio;
